@@ -102,5 +102,5 @@ def generate(site,origin):
     paths.extend([CSS_PATH,CSS_ASSET]);return paths
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--site',type=Path,default=ROOT/'pages');p.add_argument('--origin',default='https://macsetup.kai-nex.com/');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--site',type=Path,default=ROOT/'pages');p.add_argument('--origin',default=IDENTITY['sourceOrigin']);a=p.parse_args()
     print(json.dumps(generate(a.site,a.origin),ensure_ascii=False))

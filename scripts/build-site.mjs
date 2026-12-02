@@ -2,9 +2,16 @@ import {readFile,writeFile,mkdir,readdir,copyFile} from 'node:fs/promises';
 import {resolve,dirname,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const arg=process.argv.indexOf('--out');const out=resolve(root,arg<0?'.makers/site':process.argv[arg+1]);
+const {values: options}=parseArgs({options:{out:{type:'string'},origin:{type:'string'}}});
+const {sourceOrigin}=JSON.parse(await readFile(resolve(root,'scripts/macsetup-identity.json'),'utf8'));
+const siteUrl=new URL(options.origin ?? sourceOrigin);
+assert(siteUrl.protocol==='https:' && !siteUrl.username && !siteUrl.password &&
+  siteUrl.pathname==='/' && !siteUrl.search && !siteUrl.hash,'Origin must be a bare HTTPS site URL');
+const origin=siteUrl.origin;
+const out=resolve(root,options.out ?? '.makers/site');
 assert(out!==root && !root.startsWith(out+'/'),'Output must be separate from source');
 await mkdir(out,{recursive:true});
 const manifest=[];const copied=new Set();
@@ -15,8 +22,17 @@ for(const name of ['index.html','favicon.svg','favicon.ico','app.js','ui-text.js
 await tree(resolve(root,'assets/original'),'assets/original/');
 await tree(resolve(root,'compatibility'));
 await tree(resolve(root,'pages'));
-await copy(resolve(root,'migration/orocoa-progress.html'),'progress/to-orocoa/index.html');
-const origin='https://macsetup.kai-nex.com';
+if(origin===sourceOrigin){
+  await copy(resolve(root,'migration/orocoa-progress.html'),'progress/to-orocoa/index.html');
+}else{
+  // Legacy progress links in the page body must still reach the old browser origin.
+  for(const rel of [...copied].filter(path=>path.endsWith('index.html'))){
+    const path=resolve(out,rel);
+    const html=await readFile(path,'utf8');
+    const localized=html.replace(/<head>[\s\S]*?<\/head>/i,head=>head.replaceAll(sourceOrigin,origin));
+    if(localized!==html)await writeFile(path,localized);
+  }
+}
 const paths=['/'];
 for(const rel of [...copied].filter(x=>x.endsWith('index.html')&&x!=='index.html'&&!x.includes('progress/')))paths.push('/'+rel.slice(0,-10));
 await writeFile(resolve(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.sort().map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>\n');

@@ -13,6 +13,8 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const STORAGE_KEY = "mac-setup-completed-v1";
 const LANGUAGE_KEY = "mac-setup-language-v1";
 const languages = new Set(["zh-CN", "en"]);
+const canonicalLink = document.querySelector('link[rel="canonical"]');
+const canonicalBase = canonicalLink?.href;
 let language = initialLanguage();
 let settings = [];
 let selectedId = null;
@@ -24,13 +26,11 @@ const foldAnimations = new Map();
 const copy = {
   "zh-CN": {
     directory: "设置列表", search: "搜索设置",
-    footer: "方框用于记录修改进度；设置需要在 Mac 上手动调整。",
     retry: "重新加载", loading: "正在读取设置…", error: "设置读取失败，请重新加载。",
     empty: "没有找到相关设置", clear: "清除搜索", restore: "如何恢复", visual: "示意与对比",
   },
   en: {
     directory: "Settings", search: "Search settings",
-    footer: "Checkboxes record your progress. Adjust settings manually on your Mac.",
     retry: "Reload", loading: "Loading settings…", error: "Settings could not be loaded. Please retry.",
     empty: "No matching settings", clear: "Clear search", restore: "How to restore it", visual: "Visual comparison",
   },
@@ -88,13 +88,15 @@ function applyLanguage() {
     document.querySelector(selector)?.setAttribute("content", text("pageTitle"));
   }
   const prefix = language === "en" ? "/en/" : "/";
-  document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://macsetup.kai-nex.com" + prefix);
-  document.querySelector('meta[property="og:url"]')?.setAttribute("content", "https://macsetup.kai-nex.com" + prefix);
+  if (canonicalBase) {
+    const localizedCanonical = new URL(prefix, canonicalBase).href;
+    canonicalLink.href = localizedCanonical;
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", localizedCanonical);
+  }
   for (const [selector, path, zh, en] of [["[data-guide-link]", "guides/", "设置指南", "Guides"], ["[data-about-link]", "about/", "关于", "About"], ["[data-progress-link]", "progress/", "导入旧站进度", "Import previous progress"]]) {
     const link=document.querySelector(selector); if(link){link.href=prefix+path;link.textContent=language==="en"?en:zh;}
   }
   browser.setAttribute("aria-label", label("directory"));
-  $("#guide-caption").textContent = label("footer");
   search.placeholder = document.activeElement === search ? "" : label("search");
   search.setAttribute("aria-label", label("search"));
   $("#empty-message").textContent = label("empty");
