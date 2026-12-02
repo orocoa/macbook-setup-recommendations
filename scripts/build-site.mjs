@@ -15,6 +15,7 @@ for(const name of ['index.html','favicon.svg','favicon.ico','app.js','ui-text.js
 await tree(resolve(root,'assets/original'),'assets/original/');
 await tree(resolve(root,'compatibility'));
 await tree(resolve(root,'pages'));
+await copy(resolve(root,'migration/orocoa-progress.html'),'progress/to-orocoa/index.html');
 const origin='https://macsetup.kai-nex.com';
 const paths=['/'];
 for(const rel of [...copied].filter(x=>x.endsWith('index.html')&&x!=='index.html'&&!x.includes('progress/')))paths.push('/'+rel.slice(0,-10));
