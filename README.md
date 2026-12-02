@@ -1,6 +1,6 @@
 # MacSetup
 
-Mac settings, illustrated. Read the [15 English guides](https://macsetup.kai-nex.com/en/guides/) or the [project overview](https://macsetup.kai-nex.com/en/about/).
+Mac settings, illustrated. Read the [15 English guides](https://macsetup.orocoa.com/en/guides/) or the [project overview](https://macsetup.orocoa.com/en/about/).
 
 [简体中文](./README.zh-CN.md)
 
@@ -8,9 +8,11 @@ A bilingual, visual, and interactive guide to 15 Finder, System Settings, utilit
 
 ## Open the guide
 
-[Open MacSetup](https://macsetup.kai-nex.com/)
+[Open MacSetup](https://macsetup.orocoa.com/)
 
-[![Open guide](https://img.shields.io/badge/guide-macsetup.kai--nex.com-0A7EA4)](https://macsetup.kai-nex.com/)
+[Previous address](https://macsetup.kai-nex.com/) · [Bring over saved progress](https://macsetup.kai-nex.com/progress/to-orocoa/)
+
+[![Open guide](https://img.shields.io/badge/guide-macsetup.orocoa.com-0A7EA4)](https://macsetup.orocoa.com/)
 
 ![MacSetup showing the Finder path bar guide and before/after illustrations](docs/preview-guide-en-20261108.webp)
 
@@ -133,6 +135,6 @@ This is an independent project. It is not an official Apple product and is not a
 
 ## Independent deployment
 
-Production: https://macsetup.kai-nex.com/ · [English guides](https://macsetup.kai-nex.com/en/guides/).
+Production: https://macsetup.orocoa.com/ · [English guides](https://macsetup.orocoa.com/en/guides/).
 
 Makers builds main with `node scripts/build-site.mjs`; output `.makers/site`. No runtime dependency or account is required. Use `python3 scripts/generate-guides.py` after changing guide data, then `npm test` and the static build. Sources, tests, historical materials and resource caches are excluded from the publish output. Old-site progress can be imported explicitly from `/progress/`; the original record is retained.

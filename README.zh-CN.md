@@ -1,6 +1,6 @@
 # MacSetup
 
-Mac 设置与快捷键图解指南。阅读[全部 15 项设置指南](https://macsetup.kai-nex.com/guides/)或[项目说明](https://macsetup.kai-nex.com/about/)。
+Mac 设置与快捷键图解指南。阅读[全部 15 项设置指南](https://macsetup.orocoa.com/guides/)或[项目说明](https://macsetup.orocoa.com/about/)。
 
 [English](./README.md)
 
@@ -8,9 +8,11 @@ Mac 设置与快捷键图解指南。阅读[全部 15 项设置指南](https://m
 
 ## 直接使用
 
-[打开 MacSetup](https://macsetup.kai-nex.com/)
+[打开 MacSetup](https://macsetup.orocoa.com/)
 
-[![打开指南](https://img.shields.io/badge/指南-macsetup.kai--nex.com-0A7EA4)](https://macsetup.kai-nex.com/)
+[旧网址](https://macsetup.kai-nex.com/) · [迁移已保存的进度](https://macsetup.kai-nex.com/progress/to-orocoa/)
+
+[![打开指南](https://img.shields.io/badge/指南-macsetup.orocoa.com-0A7EA4)](https://macsetup.orocoa.com/)
 
 ![MacSetup：访达路径栏的设置说明与前后对比示意](docs/preview-guide-zh-CN-20261108.webp)
 
@@ -133,4 +135,4 @@ THIRD_PARTY_NOTICES.md      资产来源与再分发说明
 
 ## 独立部署
 
-正式地址：https://macsetup.kai-nex.com/ 。Makers 从 main 执行 `node scripts/build-site.mjs`，输出 `.makers/site`。无运行依赖；指南数据更新后执行 `python3 scripts/generate-guides.py`，再测试和构建。源码、测试、历史资料与资源缓存不会发布。旧站进度可从 `/progress/` 明确确认后导入，原记录保留。
+正式地址：https://macsetup.orocoa.com/ 。Makers 从 main 执行 `node scripts/build-site.mjs`，输出 `.makers/site`。无运行依赖；指南数据更新后执行 `python3 scripts/generate-guides.py`，再测试和构建。源码、测试、历史资料与资源缓存不会发布。旧站进度可从 `/progress/` 明确确认后导入，原记录保留。
